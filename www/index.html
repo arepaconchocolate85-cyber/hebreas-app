@@ -10,11 +10,12 @@ header{background:linear-gradient(135deg,#d81b7a,#ff5fa8);color:#fff;padding:cal
 header img{width:46px;height:46px;border-radius:50%;border:2px solid var(--g);background:#fff}
 header h1{font-size:18px;margin:0}header small{opacity:.9}
 main{padding:14px}
-.wk{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:12px;box-shadow:0 2px 8px #d81b7a22;font-weight:600}
+.wk{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:8px 12px;margin-bottom:12px;box-shadow:0 2px 8px #d81b7a22;font-weight:600;text-transform:capitalize}
 .wk button{border:0;background:var(--pl);color:var(--p);border-radius:10px;width:36px;height:36px;font-size:18px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 10px #d81b7a1f;border-left:4px solid var(--g)}
 .card small{color:var(--m)}.card b{display:block;font-size:20px;margin-top:4px}
+.big{background:linear-gradient(135deg,#d81b7a,#ff5fa8);color:#fff;border-left-color:var(--g)}.big small{color:#ffe}.big b{font-size:26px}
 .full{grid-column:1/-1}
 h2{font-size:16px;margin:16px 0 8px;color:var(--p)}
 .row{background:#fff;border-radius:14px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;box-shadow:0 1px 6px #0001}
@@ -22,113 +23,136 @@ h2{font-size:16px;margin:16px 0 8px;color:var(--p)}
 .badge{padding:3px 9px;border-radius:20px;font-size:12px;font-weight:700;background:#e3f7ec;color:var(--ok);white-space:nowrap}
 .badge.low{background:#ffe3e3;color:var(--bad)}
 .pos{color:var(--ok)}.neg{color:var(--bad)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 8px #d81b7a22;cursor:pointer}
+.pc .im{height:130px;background:var(--pl);display:flex;align-items:center;justify-content:center;font-size:40px}.pc .im img{width:100%;height:100%;object-fit:cover}
+.pc .in{padding:8px 10px;font-size:13px}.pc .in b{display:block;font-size:14px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:2px solid var(--gl);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav button{flex:1;border:0;background:none;padding:8px 0;font-size:11px;color:var(--m)}
 nav button span{display:block;font-size:20px}nav button.on{color:var(--p);font-weight:700}
 .fab{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:2px solid var(--g);background:var(--p);color:#fff;font-size:28px;box-shadow:0 4px 12px #d81b7a66;z-index:4}
-input,select,textarea{width:100%;padding:11px;border:1.5px solid #f0c6dc;border-radius:12px;font-size:15px;margin:4px 0 10px;background:#fff;font-family:inherit}
+input,select{width:100%;padding:11px;border:1.5px solid #f0c6dc;border-radius:12px;font-size:15px;margin:4px 0 10px;background:#fff;font-family:inherit}
 label{font-size:12px;color:var(--m)}
 .btn{width:100%;padding:13px;border:0;border-radius:12px;background:var(--p);color:#fff;font-size:15px;font-weight:700;margin-top:4px}
 .btn.alt{background:var(--pl);color:var(--p)}.btn.del{background:#ffe3e3;color:var(--bad)}
+.two{display:flex;gap:8px}.two>div{flex:1}
 #ov{display:none;position:fixed;inset:0;background:#0006;z-index:10;align-items:flex-end}
 #sheet{background:#fff;width:100%;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
-.bar{height:10px;border-radius:6px;background:var(--pl);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--g))}
 .empty{text-align:center;color:var(--m);padding:28px 10px}
 table{width:100%;border-collapse:collapse;font-size:13px;background:#fff;border-radius:12px;overflow:hidden}
 td,th{padding:8px 6px;text-align:right;border-bottom:1px solid #f6dce9}th:first-child,td:first-child{text-align:left}th{background:var(--pl);color:var(--p)}
+.inv{text-align:center}.inv img{width:70px;height:70px;border-radius:50%}.inv h3{margin:4px 0;color:var(--p)}
+@media print{header,main,nav,.fab,.noprint{display:none!important}body{background:#fff;padding:0}#ov{position:static;background:none;display:block!important}#sheet{max-height:none;border-radius:0}}
+@media(min-width:800px){
+body{padding:0 0 0 200px;background:#fbe9f3}
+header{margin-left:-200px;padding-left:216px}
+main{max-width:900px;margin:0 auto;padding:22px 20px}
+nav{top:0;bottom:auto;width:200px;right:auto;flex-direction:column;padding-top:92px;border-top:0;border-right:2px solid var(--gl);z-index:1}
+nav button{flex:none;display:flex;align-items:center;gap:12px;padding:14px 22px;font-size:15px;text-align:left;cursor:pointer}nav button span{display:inline;font-size:22px}
+nav button.on{background:var(--pl);border-right:4px solid var(--p)}
+.fab{bottom:24px;right:28px}.grid{grid-template-columns:repeat(4,1fr)}.full{grid-column:span 2}
+.row,.btn,.fab,.wk button{cursor:pointer}
+#ov{align-items:center;justify-content:center}#sheet{max-width:520px;border-radius:22px}
+}
 </style></head><body>
-<header><img src="logo.png" alt=""><div><h1>Tiendas Hebreas</h1><small>Moda que te hace destacar</small></div></header>
+<header><img id="lg" alt=""><div><h1>Tiendas Hebreas</h1><small>Moda que te hace destacar</small></div></header>
 <main id="main"></main>
 <button class="fab" id="fab" onclick="add()">+</button>
 <nav id="nav"></nav>
 <div id="ov" onclick="if(event.target===this)closeS()"><div id="sheet"></div></div>
 <script>
-const K='hebreas_db';
-let db;try{db=JSON.parse(localStorage.getItem(K))}catch(e){}
-db=db||{p:[],s:[],e:[]};
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){alert('No se pudo guardar')}};
+const LOGO='logo.png';document.getElementById('lg').src=LOGO;
+const K='hebreas_db2';
+let db;try{db=JSON.parse(localStorage.getItem(K)||localStorage.getItem('hebreas_db'))}catch(e){}
+db=db||{};db.p=db.p||[];db.e=db.e||[];db.f=db.f||[];
+(db.s||[]).forEach(x=>db.f.push({id:x.id,num:0,client:x.client||'',t:x.t,items:[{pid:x.pid,name:x.name,qty:x.qty,price:x.price}],total:x.qty*x.price}));delete db.s;
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){alert('No se pudo guardar: memoria llena. Usa fotos más pequeñas o haz un respaldo.')}};
+function $(id){return document.getElementById(id)}
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const fmt=n=>'$'+Math.round(n||0).toLocaleString('es-CO');
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const WK=6048e5;
-const mon=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
-const dstr=t=>new Date(t).toLocaleDateString('es-CO',{day:'2-digit',month:'short'});
-let tab='home',off=0,q='';
-const w0=()=>mon(Date.now())-off*WK;
-const inW=(t,a=w0())=>t>=a&&t<a+WK;
 const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
-const stats=(a=w0())=>{const S=db.s.filter(x=>inW(x.t,a)),E=db.e.filter(x=>inW(x.t,a));
- const inc=sum(S,x=>x.qty*x.price),cost=sum(S,x=>x.qty*x.cost),exp=sum(E,x=>x.amount);
- return{S,E,inc,cost,exp,profit:inc-cost-exp}};
-const $=id=>document.getElementById(id);
-const tabs=[['home','🏠','Inicio'],['inv','👗','Inventario'],['sales','🛍️','Ventas'],['exp','💸','Gastos'],['rep','📊','Reportes']];
-function nav(){$('nav').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
- $('fab').style.display=(tab==='home'||tab==='rep')?'none':'block'}
+const mo=t=>{const d=new Date(t);return d.getFullYear()*12+d.getMonth()};
+const label=m=>new Date(Math.floor(m/12),m%12,1).toLocaleDateString('es-CO',{month:'long',year:'numeric'});
+const dstr=t=>new Date(t).toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'});
+const NOW=mo(Date.now());let M=NOW,tab='home',q='',cart=[],cl='',tmpImg='';
+const vt=m=>sum(db.f.filter(x=>m==null||mo(x.t)==m),x=>x.total);
+const gt=m=>sum(db.e.filter(x=>m==null||mo(x.t)==m),x=>x.amount);
+const CATS=['Compra de prendas','Local (arriendo)','Empleados','Equipos y mobiliario (maniquí…)','Servicios','Otros'];
+const tabs=[['home','🏠','Inicio'],['inv','👗','Inventario'],['fac','🧾','Facturas'],['ing','💰','Ingresos'],['gas','💸','Gastos']];
+function render(){$('nav').innerHTML=tabs.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
+ $('fab').style.display=['inv','fac','gas'].includes(tab)?'block':'none';$('main').innerHTML=({home,inv,fac,ing,gas})[tab]();window.scrollTo(0,0)}
 function go(t){tab=t;q='';render()}
-function weekBar(){const a=w0();return`<div class="wk"><button onclick="off++;render()">‹</button><span>${dstr(a)} – ${dstr(a+WK-1)}${off?'':' (esta semana)'}</span><button onclick="off=Math.max(0,off-1);render()">›</button></div>`}
-function render(){nav();$('main').innerHTML=({home,inv,sales,exp,rep})[tab]();window.scrollTo(0,0)}
-function home(){const s=stats(),low=db.p.filter(p=>p.stock<=p.min),val=sum(db.p,p=>p.stock*p.cost);
- const top={};s.S.forEach(x=>top[x.name]=(top[x.name]||0)+x.qty);
- const tp=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,5),mx=tp[0]?tp[0][1]:1;
- return weekBar()+`<div class="grid">
- <div class="card"><small>Ingresos</small><b class="pos">${fmt(s.inc)}</b></div>
- <div class="card"><small>Gastos</small><b class="neg">${fmt(s.exp)}</b></div>
- <div class="card full"><small>Utilidad de la semana (ventas − costo − gastos)</small><b class="${s.profit>=0?'pos':'neg'}">${fmt(s.profit)}</b></div>
- <div class="card"><small>Productos</small><b>${db.p.length}</b></div>
- <div class="card"><small>Valor inventario</small><b>${fmt(val)}</b></div></div>
- <h2>⚠️ Stock bajo (${low.length})</h2>`+(low.length?low.map(p=>`<div class="row"><div>${esc(p.name)}<div class="s">${esc(p.size)} ${esc(p.color)}</div></div><span class="badge low">${p.stock} uds</span></div>`).join(''):'<div class="empty">Todo el stock está al día ✨</div>')+
- `<h2>🏆 Más vendidos de la semana</h2>`+(tp.length?tp.map(x=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span>${esc(x[0])}</span><b>${x[1]}</b></div><div class="bar"><i style="width:${x[1]/mx*100}%"></i></div></div>`).join(''):'<div class="empty">Aún no hay ventas esta semana</div>')}
-function inv(){const l=db.p.filter(p=>(p.name+p.cat+p.color+p.size).toLowerCase().includes(q.toLowerCase()));
- return`<input placeholder="🔍 Buscar producto, categoría, color…" value="${esc(q)}" oninput="q=this.value;renderList()">`+`<div id="list">${invList(l)}</div>`}
-function invList(l){return l.length?l.map(p=>`<div class="row" onclick="prodForm('${p.id}')"><div><b>${esc(p.name)}</b><div class="s">${esc(p.cat)} · ${esc(p.size)} · ${esc(p.color)}</div><div class="s">Costo ${fmt(p.cost)} · Precio ${fmt(p.price)}</div></div><span class="badge ${p.stock<=p.min?'low':''}">${p.stock} uds</span></div>`).join(''):'<div class="empty">Sin productos. Toca + para agregar 👗</div>'}
-function renderList(){const l=db.p.filter(p=>(p.name+p.cat+p.color+p.size).toLowerCase().includes(q.toLowerCase()));$('list').innerHTML=invList(l)}
-function sales(){const s=stats().S.sort((a,b)=>b.t-a.t);
- return weekBar()+`<div class="card" style="margin-bottom:12px"><small>Total vendido</small><b class="pos">${fmt(stats().inc)}</b></div>`+(s.length?s.map(x=>`<div class="row" onclick="saleView('${x.id}')"><div>${esc(x.name)}<div class="s">${dstr(x.t)} · ${x.qty} × ${fmt(x.price)}${x.client?' · '+esc(x.client):''}</div></div><b class="pos">${fmt(x.qty*x.price)}</b></div>`).join(''):'<div class="empty">No hay ventas esta semana 🛍️</div>')}
-function exp(){const e=stats().E.sort((a,b)=>b.t-a.t);
- return weekBar()+`<div class="card" style="margin-bottom:12px"><small>Total gastos</small><b class="neg">${fmt(stats().exp)}</b></div>`+(e.length?e.map(x=>`<div class="row" onclick="expView('${x.id}')"><div>${esc(x.desc)}<div class="s">${dstr(x.t)} · ${esc(x.cat)}</div></div><b class="neg">${fmt(x.amount)}</b></div>`).join(''):'<div class="empty">No hay gastos esta semana 💸</div>')}
-function rep(){const a=mon(Date.now());let rows='',mx=1;const ws=[];
- for(let i=0;i<8;i++){const st=stats(a-i*WK);ws.push([a-i*WK,st]);mx=Math.max(mx,st.inc,st.exp)}
- rows=ws.map(([t,s])=>`<tr><td>${dstr(t)}</td><td>${fmt(s.inc)}</td><td>${fmt(s.exp)}</td><td class="${s.profit>=0?'pos':'neg'}">${fmt(s.profit)}</td></tr>`).join('');
- const bars=ws.slice().reverse().map(([t,s])=>`<div style="flex:1;text-align:center;font-size:10px"><div style="height:90px;display:flex;align-items:flex-end;gap:2px;justify-content:center"><i style="width:10px;background:var(--p);height:${s.inc/mx*100}%"></i><i style="width:10px;background:var(--g);height:${s.exp/mx*100}%"></i></div>${dstr(t)}</div>`).join('');
- const cats={};db.e.filter(x=>inW(x.t,a-7*WK)||x.t>=a-7*WK).forEach(x=>cats[x.cat]=(cats[x.cat]||0)+x.amount);
- return`<h2>Últimas 8 semanas</h2><div class="card" style="margin-bottom:10px"><div style="display:flex;gap:4px">${bars}</div><small>🟣 Ingresos · 🟡 Gastos</small></div>
- <table><tr><th>Semana</th><th>Ingresos</th><th>Gastos</th><th>Utilidad</th></tr>${rows}</table>
- <h2>Gastos por categoría (8 semanas)</h2>`+(Object.keys(cats).length?Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(c=>`<div class="row"><span>${esc(c[0])}</span><b>${fmt(c[1])}</b></div>`).join(''):'<div class="empty">Sin gastos</div>')+
- `<h2>💾 Respaldo de datos</h2><button class="btn alt" onclick="backup()">Copiar respaldo</button><button class="btn alt" style="margin-top:8px" onclick="restore()">Restaurar respaldo</button>`}
+const mBar=()=>`<div class="wk"><button onclick="M--;render()">‹</button><span>${label(M)}</span><button onclick="M=Math.min(NOW,M+1);render()">›</button></div>`;
+function home(){const low=db.p.filter(p=>p.stock<=p.min);
+ return`<div class="grid"><div class="card big full"><small>Ganancia total acumulada (ventas − gastos)</small><b>${fmt(vt()-gt())}</b></div>
+ <div class="card"><small>Ventas del mes</small><b class="pos">${fmt(vt(NOW))}</b></div><div class="card"><small>Gastos del mes</small><b class="neg">${fmt(gt(NOW))}</b></div>
+ <div class="card full"><small>Ganancia de ${label(NOW)}</small><b class="${vt(NOW)-gt(NOW)>=0?'pos':'neg'}">${fmt(vt(NOW)-gt(NOW))}</b></div>
+ <div class="card"><small>Prendas</small><b>${db.p.length}</b></div><div class="card"><small>Valor inventario (compra)</small><b>${fmt(sum(db.p,p=>p.stock*p.cost))}</b></div></div>
+ <h2>⚠️ Alerta de stock (${low.length})</h2>`+(low.length?low.map(p=>`<div class="row" onclick="prodForm('${p.id}')"><span>${esc(p.name)}</span><span class="badge low">${p.stock} uds</span></div>`).join(''):'<div class="empty">Todo el stock está al día ✨</div>')+
+ `<h2>💾 Respaldo</h2><div class="two"><button class="btn alt" onclick="backup()">Copiar respaldo</button><button class="btn alt" onclick="restore()">Restaurar</button></div>`}
+function inv(){return`<input placeholder="🔍 Buscar prenda…" value="${esc(q)}" oninput="q=this.value;$('list').innerHTML=pl()"><div id="list">${pl()}</div>`}
+function pl(){const l=db.p.filter(p=>(p.name+p.size+p.color).toLowerCase().includes(q.toLowerCase()));
+ return l.length?`<div class="pg">${l.map(p=>`<div class="pc" onclick="prodForm('${p.id}')"><div class="im">${p.img?`<img src="${p.img}">`:'👗'}</div><div class="in"><b>${esc(p.name)}</b><span class="badge ${p.stock<=p.min?'low':''}">${p.stock} uds</span><div class="s" style="color:var(--m);margin-top:4px">Venta ${fmt(p.price)}<br>Compra ${fmt(p.cost)}</div></div></div>`).join('')}</div>`:'<div class="empty">Sin prendas. Toca + para agregar 👗</div>'}
+function prodForm(id){const p=db.p.find(x=>x.id===id)||{name:'',size:'',color:'',cost:'',price:'',stock:'',min:3,img:''};tmpImg=p.img||'';
+ sheet(`<h2 style="margin-top:0">${id?'Editar':'Nueva'} prenda</h2><form onsubmit="return saveProd(event,'${id||''}')">
+ <img id="pv" src="${tmpImg}" style="display:${tmpImg?'block':'none'};width:110px;height:110px;object-fit:cover;border-radius:14px;margin:0 auto 8px">
+ <label>📷 Imagen de la prenda</label><input type="file" accept="image/*" onchange="pickImg(this)">
+ <label>Nombre de la prenda</label><input name="name" required value="${esc(p.name)}">
+ <div class="two"><div><label>Talla</label><input name="size" value="${esc(p.size)}"></div><div><label>Color</label><input name="color" value="${esc(p.color)}"></div></div>
+ <div class="two"><div><label>Existencias</label><input name="stock" type="number" min="0" required value="${p.stock}"></div><div><label>Alerta de stock (mínimo)</label><input name="min" type="number" min="0" value="${p.min}"></div></div>
+ <div class="two"><div><label>Precio de compra</label><input name="cost" type="number" min="0" required value="${p.cost}"></div><div><label>Precio de venta</label><input name="price" type="number" min="0" required value="${p.price}"></div></div>
+ ${id?'':'<label style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" name="gasto" checked style="width:auto;margin:0"> Registrar la compra como gasto (compra × existencias)</label>'}
+ <button class="btn">Guardar</button></form>`+(id?`<button class="btn del" style="margin-top:8px" onclick="delProd('${id}')">Eliminar prenda</button>`:''))}
+function pickImg(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,360/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);tmpImg=c.toDataURL('image/jpeg',.7);$('pv').src=tmpImg;$('pv').style.display='block'};im.src=r.result};r.readAsDataURL(f)}
+function saveProd(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+ const o={name:f.name.trim(),size:f.size.trim(),color:f.color.trim(),cost:+f.cost,price:+f.price,stock:+f.stock,min:+f.min||0,img:tmpImg};
+ if(id)Object.assign(db.p.find(x=>x.id===id),o);else{db.p.push({id:uid(),...o});if(f.gasto&&o.cost*o.stock>0)db.e.push({id:uid(),desc:'Compra: '+o.name+' ×'+o.stock,cat:CATS[0],amount:o.cost*o.stock,t:Date.now()})}
+ save();closeS();render();return false}
+function delProd(id){if(confirm('¿Eliminar esta prenda?')){db.p=db.p.filter(x=>x.id!==id);save();closeS();render()}}
+const fnum=n=>'FH-'+String(n).padStart(4,'0');
+function fac(){const l=db.f.slice().sort((a,b)=>b.t-a.t);
+ return`<div class="card" style="margin-bottom:12px"><small>${l.length} facturas · Total vendido</small><b class="pos">${fmt(vt())}</b></div>`+(l.length?l.map(x=>`<div class="row" onclick="facView('${x.id}')"><div><b>${x.num?fnum(x.num):'Venta'}</b> ${esc(x.client)}<div class="s">${dstr(x.t)} · ${sum(x.items,i=>i.qty)} prendas</div></div><b class="pos">${fmt(x.total)}</b></div>`).join(''):'<div class="empty">No hay facturas. Toca + para crear una 🧾</div>')}
+function facForm(){const av=db.p.filter(p=>p.stock>0);if(!av.length){alert('Primero agrega prendas con existencias en Inventario');return}
+ sheet(`<h2 style="margin-top:0">Nueva factura</h2><label>Cliente</label><input value="${esc(cl)}" oninput="cl=this.value" placeholder="Nombre del cliente (opcional)">
+ <div class="two"><div style="flex:3"><label>Prenda</label><select id="sp">${av.map(p=>`<option value="${p.id}">${esc(p.name)} ${esc(p.size)} (${p.stock}) – ${fmt(p.price)}</option>`).join('')}</select></div><div><label>Cant.</label><input id="sq" type="number" min="1" value="1"></div></div>
+ <button class="btn alt" onclick="addCart()">+ Agregar a la factura</button>
+ ${cart.map((c,i)=>`<div class="row" style="margin-top:8px"><span>${esc(c.name)} ×${c.qty}</span><span>${fmt(c.qty*c.price)} <b onclick="cart.splice(${i},1);facForm()" style="color:var(--bad);cursor:pointer"> ✕</b></span></div>`).join('')}
+ <h2>Total: ${fmt(sum(cart,c=>c.qty*c.price))}</h2><button class="btn" onclick="saveFac()">Generar factura</button>`)}
+function addCart(){const p=db.p.find(x=>x.id===$('sp').value),qty=+$('sq').value||1,inC=sum(cart.filter(c=>c.pid===p.id),c=>c.qty);
+ if(inC+qty>p.stock){alert('Solo hay '+p.stock+' unidades de '+p.name);return}
+ const c=cart.find(c=>c.pid===p.id);if(c)c.qty+=qty;else cart.push({pid:p.id,name:p.name+(p.size?' '+p.size:''),qty,price:p.price});facForm()}
+function saveFac(){if(!cart.length){alert('Agrega al menos una prenda');return}
+ cart.forEach(c=>{const p=db.p.find(x=>x.id===c.pid);if(p)p.stock-=c.qty});
+ const f={id:uid(),num:Math.max(0,...db.f.map(x=>x.num||0))+1,client:cl.trim(),t:Date.now(),items:cart.map(c=>({...c})),total:sum(cart,c=>c.qty*c.price)};
+ db.f.push(f);save();cart=[];cl='';render();facView(f.id)}
+function facView(id){const f=db.f.find(x=>x.id===id);
+ sheet(`<div class="inv"><img src="${LOGO}"><h3>Tiendas Hebreas</h3><small>Moda que te hace destacar</small><p><b>Factura ${f.num?fnum(f.num):''}</b><br>${new Date(f.t).toLocaleString('es-CO')}${f.client?'<br>Cliente: '+esc(f.client):''}</p></div>
+ <table><tr><th>Prenda</th><th>Cant.</th><th>Precio</th><th>Subtotal</th></tr>${f.items.map(i=>`<tr><td>${esc(i.name)}</td><td>${i.qty}</td><td>${fmt(i.price)}</td><td>${fmt(i.qty*i.price)}</td></tr>`).join('')}</table>
+ <h2 style="text-align:right">Total: ${fmt(f.total)}</h2><p class="inv" style="color:var(--m)">¡Gracias por tu compra! Viste diferente, viste Hebreas 💖</p>
+ <div class="noprint"><button class="btn" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button><button class="btn alt" style="margin-top:8px" onclick="shareF('${id}')">📤 Compartir</button><button class="btn del" style="margin-top:8px" onclick="delFac('${id}')">Anular factura (devuelve stock)</button></div>`)}
+function shareF(id){const f=db.f.find(x=>x.id===id);const t=`Tiendas Hebreas\nFactura ${f.num?fnum(f.num):''} · ${dstr(f.t)}\n`+f.items.map(i=>`${i.name} x${i.qty} = ${fmt(i.qty*i.price)}`).join('\n')+`\nTOTAL: ${fmt(f.total)}\n¡Gracias por tu compra!`;
+ if(navigator.share)navigator.share({text:t}).catch(()=>{});else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('Factura copiada, pégala donde quieras')}}
+function delFac(id){if(!confirm('¿Anular esta factura?'))return;const f=db.f.find(x=>x.id===id);f.items.forEach(i=>{const p=db.p.find(p=>p.id===i.pid);if(p)p.stock+=i.qty});db.f=db.f.filter(x=>x.id!==id);save();closeS();render()}
+function ing(){const ms=[...new Set([...db.f,...db.e].map(x=>mo(x.t)).concat(NOW))].sort((a,b)=>a-b);let acc=0;const rows=ms.map(m=>{const g=vt(m)-gt(m);acc+=g;return{m,v:vt(m),e:gt(m),g,acc}}).reverse();
+ return`<div class="card big" style="margin-bottom:12px"><small>💰 Ganancia total de siempre (acumulada)</small><b>${fmt(vt()-gt())}</b></div>`+mBar()+
+ `<div class="grid"><div class="card"><small>Ventas</small><b class="pos">${fmt(vt(M))}</b></div><div class="card"><small>Gastos</small><b class="neg">${fmt(gt(M))}</b></div><div class="card full"><small>Ganancia de ${label(M)}</small><b class="${vt(M)-gt(M)>=0?'pos':'neg'}">${fmt(vt(M)-gt(M))}</b></div></div>
+ <h2>Historial mes a mes</h2><div style="overflow-x:auto"><table><tr><th>Mes</th><th>Ventas</th><th>Gastos</th><th>Ganancia</th><th>Acumulado</th></tr>${rows.map(r=>`<tr><td style="text-transform:capitalize">${label(r.m)}</td><td>${fmt(r.v)}</td><td>${fmt(r.e)}</td><td class="${r.g>=0?'pos':'neg'}">${fmt(r.g)}</td><td><b>${fmt(r.acc)}</b></td></tr>`).join('')}</table></div>`}
+function gas(){const e=db.e.filter(x=>mo(x.t)==M).sort((a,b)=>b.t-a.t),cats={};e.forEach(x=>cats[x.cat]=(cats[x.cat]||0)+x.amount);
+ return mBar()+`<div class="card" style="margin-bottom:12px"><small>Total gastos del mes</small><b class="neg">${fmt(gt(M))}</b></div>`+
+ Object.entries(cats).map(c=>`<div class="row"><span>${esc(c[0])}</span><b>${fmt(c[1])}</b></div>`).join('')+`<h2>Detalle</h2>`+
+ (e.length?e.map(x=>`<div class="row" onclick="expView('${x.id}')"><div>${esc(x.desc)}<div class="s">${dstr(x.t)} · ${esc(x.cat)}</div></div><b class="neg">${fmt(x.amount)}</b></div>`).join(''):'<div class="empty">No hay gastos este mes 💸</div>')}
+function expForm(){sheet(`<h2 style="margin-top:0">Registrar gasto</h2><form onsubmit="return saveExp(event)">
+ <label>Descripción</label><input name="desc" required placeholder="Ej: arriendo del local, sueldo, maniquí…">
+ <label>Categoría</label><select name="cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select>
+ <div class="two"><div><label>Monto</label><input name="amount" type="number" min="1" required></div><div><label>Fecha</label><input name="date" type="date" value="${new Date().toISOString().slice(0,10)}" required></div></div>
+ <button class="btn">Guardar gasto</button></form>`)}
+function saveExp(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));db.e.push({id:uid(),desc:f.desc.trim(),cat:f.cat,amount:+f.amount,t:new Date(f.date+'T12:00:00').getTime()});save();closeS();render();return false}
+function expView(id){const x=db.e.find(s=>s.id===id);sheet(`<h2 style="margin-top:0">${esc(x.desc)}</h2><p>${esc(x.cat)} · <b>${fmt(x.amount)}</b><br>${dstr(x.t)}</p><button class="btn del" onclick="db.e=db.e.filter(s=>s.id!=='${id}');save();closeS();render()">Eliminar gasto</button>`)}
 function sheet(h){$('sheet').innerHTML=h;$('ov').style.display='flex'}
 function closeS(){$('ov').style.display='none'}
-function add(){({inv:()=>prodForm(),sales:saleForm,exp:()=>expForm()})[tab]()}
-function prodForm(id){const p=db.p.find(x=>x.id===id)||{name:'',cat:'',size:'',color:'',cost:'',price:'',stock:'',min:3};
- sheet(`<h2 style="margin-top:0">${id?'Editar':'Nuevo'} producto</h2><form onsubmit="return saveProd(event,'${id||''}')">
- <label>Nombre</label><input name="name" required value="${esc(p.name)}">
- <label>Categoría (blusa, jean, vestido…)</label><input name="cat" value="${esc(p.cat)}">
- <div style="display:flex;gap:8px"><div style="flex:1"><label>Talla</label><input name="size" value="${esc(p.size)}"></div><div style="flex:1"><label>Color</label><input name="color" value="${esc(p.color)}"></div></div>
- <div style="display:flex;gap:8px"><div style="flex:1"><label>Costo</label><input name="cost" type="number" min="0" required value="${p.cost}"></div><div style="flex:1"><label>Precio venta</label><input name="price" type="number" min="0" required value="${p.price}"></div></div>
- <div style="display:flex;gap:8px"><div style="flex:1"><label>Stock</label><input name="stock" type="number" min="0" required value="${p.stock}"></div><div style="flex:1"><label>Alerta stock mínimo</label><input name="min" type="number" min="0" value="${p.min}"></div></div>
- <button class="btn">Guardar</button></form>`+(id?`<button class="btn del" style="margin-top:8px" onclick="delProd('${id}')">Eliminar producto</button>`:''))}
-function saveProd(e,id){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
- const o={name:f.name.trim(),cat:f.cat.trim(),size:f.size.trim(),color:f.color.trim(),cost:+f.cost,price:+f.price,stock:+f.stock,min:+f.min||0};
- if(id)Object.assign(db.p.find(x=>x.id===id),o);else db.p.push({id:uid(),...o});
- save();closeS();render();return false}
-function delProd(id){if(confirm('¿Eliminar este producto?')){db.p=db.p.filter(x=>x.id!==id);save();closeS();render()}}
-function saleForm(){const av=db.p.filter(p=>p.stock>0);if(!av.length){alert('Primero agrega productos con stock en Inventario');return}
- sheet(`<h2 style="margin-top:0">Registrar venta</h2><form onsubmit="return saveSale(event)">
- <label>Producto</label><select name="pid">${av.map(p=>`<option value="${p.id}">${esc(p.name)} ${esc(p.size)} ${esc(p.color)} (${p.stock}) – ${fmt(p.price)}</option>`).join('')}</select>
- <label>Cantidad</label><input name="qty" type="number" min="1" value="1" required>
- <label>Cliente (opcional)</label><input name="client"><button class="btn">Registrar venta</button></form>`)}
-function saveSale(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),p=db.p.find(x=>x.id===f.pid),qty=+f.qty;
- if(qty>p.stock){alert('Solo hay '+p.stock+' unidades en stock');return false}
- p.stock-=qty;db.s.push({id:uid(),pid:p.id,name:p.name+(p.size?' '+p.size:''),qty,price:p.price,cost:p.cost,client:f.client.trim(),t:Date.now()});
- save();closeS();render();return false}
-function saleView(id){const x=db.s.find(s=>s.id===id);sheet(`<h2 style="margin-top:0">${esc(x.name)}</h2><p>${x.qty} × ${fmt(x.price)} = <b>${fmt(x.qty*x.price)}</b><br>${new Date(x.t).toLocaleString('es-CO')}${x.client?'<br>Cliente: '+esc(x.client):''}</p><button class="btn del" onclick="delSale('${id}')">Anular venta (devuelve stock)</button>`)}
-function delSale(id){const x=db.s.find(s=>s.id===id),p=db.p.find(p=>p.id===x.pid);if(p)p.stock+=x.qty;db.s=db.s.filter(s=>s.id!==id);save();closeS();render()}
-function expForm(){sheet(`<h2 style="margin-top:0">Registrar gasto</h2><form onsubmit="return saveExp(event)">
- <label>Descripción</label><input name="desc" required>
- <label>Categoría</label><select name="cat">${['Mercancía','Arriendo','Servicios','Transporte','Publicidad','Empleados','Otros'].map(c=>`<option>${c}</option>`).join('')}</select>
- <label>Monto</label><input name="amount" type="number" min="1" required><button class="btn">Guardar gasto</button></form>`)}
-function saveExp(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));db.e.push({id:uid(),desc:f.desc.trim(),cat:f.cat,amount:+f.amount,t:Date.now()});save();closeS();render();return false}
-function expView(id){const x=db.e.find(s=>s.id===id);sheet(`<h2 style="margin-top:0">${esc(x.desc)}</h2><p>${esc(x.cat)} · <b>${fmt(x.amount)}</b><br>${new Date(x.t).toLocaleString('es-CO')}</p><button class="btn del" onclick="db.e=db.e.filter(s=>s.id!=='${id}');save();closeS();render()">Eliminar gasto</button>`)}
+function add(){({inv:()=>prodForm(),fac:()=>{cart=[];cl='';facForm()},gas:expForm})[tab]()}
 function backup(){const j=JSON.stringify(db);try{navigator.clipboard.writeText(j).then(()=>alert('Respaldo copiado. Pégalo en un lugar seguro (WhatsApp, notas, correo).'),()=>prompt('Copia el respaldo:',j))}catch(e){prompt('Copia el respaldo:',j)}}
-function restore(){const j=prompt('Pega aquí tu respaldo:');if(!j)return;try{const d=JSON.parse(j);if(!d.p||!d.s||!d.e)throw 0;if(confirm('Esto reemplazará los datos actuales. ¿Continuar?')){db=d;save();render()}}catch(e){alert('Respaldo inválido')}}
+function restore(){const j=prompt('Pega aquí tu respaldo:');if(!j)return;try{const d=JSON.parse(j);if(!d.p||!d.e)throw 0;if(confirm('Esto reemplazará los datos actuales. ¿Continuar?')){db=d;db.f=db.f||[];(db.s||[]).forEach(x=>db.f.push({id:x.id,num:0,client:x.client||'',t:x.t,items:[{pid:x.pid,name:x.name,qty:x.qty,price:x.price}],total:x.qty*x.price}));delete db.s;save();render()}}catch(e){alert('Respaldo inválido')}}
 render();
 </script></body></html>
